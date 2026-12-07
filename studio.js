@@ -18,14 +18,25 @@ const projects = {
       ["What the loop verifies", "A failed run can send the execution feedback to the Coder for another attempt. Passing the sample tests verifies those particular examples. If execution is skipped, SolveX marks the result as unverified."],
     ],
     url: "https://github.com/Adarshcode-012/Solvex",
+    walkthrough: {
+      file: "./solvex-walkthrough.webm",
+      title: "Workflow walkthrough",
+      description: "An illustrated tour of the five agents, sample-test verification, and the retry loop.",
+    },
   },
   stylesearch: {
     title: "StyleSearch AI",
     paragraphs: [
-      ["The problem", "A shopper might ask for a black oversized shirt for a college party under ₹1,500. That one sentence mixes hard filters and preferences that can be difficult to express with keywords alone."],
-      ["How it works", "The query parser extracts structure, then keyword search and pgvector retrieval supply candidates. The budget remains a hard constraint and the ranking layer can use preferences to order the remaining products. A deterministic parser provides a fallback when the LLM is unavailable."],
-      ["What the evaluation showed", "In an offline evaluation, Precision@10 moved from 0.64 to 0.80 and Recall@10 moved from 0.618 to 0.721. The product also tracks search events and supports experiment assignment and analysis. The documented A/B result was inconclusive on seeded demo data."],
+      ["What a shopper can ask", "A shopper can type “black shirt under 2000” in the demo. The parser extracts the price ceiling so it stays in force as the results are ranked."],
+      ["How it works", "The FastAPI backend uses PostgreSQL full-text search and pgvector. The demo lets visitors switch between keyword, semantic and hybrid search. It uses locally generated TF-IDF and SVD embeddings, and a rule-based parser works without an external API key."],
+      ["How I evaluated it", "In an earlier offline evaluation, Precision@10 moved from 0.64 to 0.80 and Recall@10 from 0.618 to 0.721. The repository’s analytics and A/B experiment views use synthetic demo data."],
     ],
+    url: "https://github.com/Adarshcode-012/AI-Powered-Personalized-Fashion-Search-Discovery-Platform",
+    walkthrough: {
+      file: "./stylesearch-walkthrough.mp4",
+      description: "Browse running sneakers, open a product, then follow the search funnel and investigate a query with no results.",
+      original: "#project-walkthrough",
+    },
   },
   polishcv: {
     title: "PolishCV",
@@ -34,6 +45,10 @@ const projects = {
       ["The stack", "The React and TypeScript frontend handles the editor and preview. The FastAPI backend parses documents, calls the model, and generates downloadable files."],
     ],
     url: "https://github.com/Adarshcode-012/Resume_Enhancer",
+    walkthrough: {
+      file: "./polishcv-walkthrough.webm",
+      description: "A short screen recording of the upload, review, and export flow, with document details hidden.",
+    },
   },
   foundersync: {
     title: "FounderSync",
@@ -59,11 +74,47 @@ function openProject(key) {
     const link = document.createElement("a");
     link.href = project.url;
     link.textContent = "View source on GitHub";
-    sections.push(link);
+    link.target = "_blank";
+    link.rel = "noopener";
+    if (project.walkthrough) {
+      const walkthrough = document.createElement("figure");
+      walkthrough.className = "project-walkthrough";
+      const caption = document.createElement("figcaption");
+      const heading = document.createElement("h3");
+      heading.id = "walkthrough-title";
+      heading.textContent = project.walkthrough.title || "Project walkthrough";
+      const description = document.createElement("p");
+      description.id = "walkthrough-description";
+      description.textContent = project.walkthrough.description;
+      caption.append(heading, description);
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.setAttribute("aria-labelledby", heading.id);
+      video.setAttribute("aria-describedby", description.id);
+      video.src = project.walkthrough.file;
+      walkthrough.append(caption, video);
+      if (project.walkthrough.original) {
+        const original = document.createElement("a");
+        original.href = project.url + project.walkthrough.original;
+        original.textContent = "View walkthrough in the README";
+        original.target = "_blank";
+        original.rel = "noopener";
+        walkthrough.append(original);
+      }
+      sections.unshift(link, walkthrough);
+    } else {
+      sections.push(link);
+    }
   }
   byId("project-detail").replaceChildren(...sections);
   if (!projectDialog.open) projectDialog.showModal();
 }
+
+projectDialog.addEventListener("close", () => {
+  projectDialog.querySelector("video")?.pause();
+});
 
 const sources = [
   {title:"About Adarsh", id:"about", tags:["about adarsh","background","education","leadership","team","student","where did adarsh study","what did adarsh study"], answer:"Adarsh is a computer science student at Vellore Institute of Technology focused on AI and machine learning. He likes building products end to end and working with early-stage teams. He previously co-led the VITronix Club."},
@@ -429,10 +480,7 @@ function plant(x,y,h) {
 function render(time = performance.now()) {
   if (!context) return;
   const [w,h] = [canvas.width,canvas.height];
-  const sky = context.createRadialGradient(450,260,25,450,260,540);
-  sky.addColorStop(0,"#384033");
-  sky.addColorStop(1,"#20251c");
-  context.fillStyle = sky;
+  context.fillStyle = "#292e24";
   context.fillRect(0,0,w,h);
   polygon([[107,427],[580,535],[745,345],[286,239]],"#171b1488");
   block(0,0,-16,9,6.35,16,["#6d624b","#423c32","#4b4438","#b09975"]);
@@ -488,9 +536,8 @@ function render(time = performance.now()) {
   oval(px+1,py-24,9,4,"#41463a");
   oval(px+4,py-19,1.1,1.1,"#473a2a");
   if (active) {
-    const pulse = reduced.matches ? 0 : Math.sin(time/380) * 2;
     context.beginPath();
-    context.ellipse(px,py+4,18+pulse,8,0,0,Math.PI*2);
+    context.ellipse(px,py+4,18,8,0,0,Math.PI*2);
     context.strokeStyle = "#ffe0a4";
     context.lineWidth = 1.1;
     context.stroke();

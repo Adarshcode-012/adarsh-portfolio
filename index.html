@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Adarsh builds software products end to end. Explore his AI, search and game development work, or ask Miso for a tour.">
-  <meta name="theme-color" content="#181a16">
+  <meta name="theme-color" content="#f3efe6">
   <title>Adarsh — Software Engineer</title>
   <link rel="stylesheet" href="./studio.css">
   <link rel="stylesheet" href="./world.css">
@@ -15,7 +15,7 @@
 <body>
   <a class="skip" href="#work">Skip to work</a>
   <header class="top">
-    <a class="wordmark" href="#" aria-label="Adarsh home">Adarsh</a>
+    <a class="wordmark" href="#" aria-label="Adarsh home">Adarsh Jaiswal</a>
     <nav aria-label="Main navigation">
       <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
@@ -23,14 +23,22 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="intro">
-      <div class="intro">
-        <p class="caption"><span></span> SOFTWARE ENGINEER · APPLIED AI</p>
-        <h1 id="intro">Hi, I’m<br><em>Adarsh.</em></h1>
-        <p>I build products end to end, from the logic that makes them work to the interface people actually use.</p>
-        <div class="actions"><a class="fill" href="#work">View my work</a><button class="outline" id="play" data-open-world aria-haspopup="dialog" aria-controls="world" type="button" disabled>Explore the studio</button></div>
+      <div class="masthead">
+        <div>
+          <p class="caption">Software engineer · Applied AI</p>
+          <h1 id="intro">Adarsh Jaiswal</h1>
+        </div>
+        <div class="intro">
+          <p>I build software from the interface down to the backend. Lately that’s meant getting generated code to run against test cases and helping shoppers search in their own words.</p>
+          <a class="text-link work-jump" href="#work">View selected work <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="studio" id="studio">
-        <div class="studio-top"><span>THE BUILD STUDIO</span><button id="sound" class="quiet" type="button" aria-pressed="false">Sound off</button></div>
+        <div class="studio-intro">
+          <h2>The Build Studio</h2>
+          <p>Miso can show you around my projects. In the 3D world, she can also go fishing or take the roadster out for a spin.</p>
+          <button class="fill" id="play" data-open-world aria-haspopup="dialog" aria-controls="world" type="button" disabled>Explore the studio <span aria-hidden="true">↗</span></button>
+        </div>
         <div class="scene">
           <canvas id="room" width="820" height="560" aria-hidden="true"></canvas>
           <div id="markers">
@@ -41,7 +49,8 @@
           </div>
         </div>
         <div class="studio-foot">
-          <p id="studio-status" aria-live="polite">Pick a station or explore with your keyboard.</p>
+          <p id="studio-status" aria-live="polite">Choose a station to explore</p>
+          <button id="sound" class="quiet" type="button" aria-pressed="false">Sound off</button>
           <div class="dpad" aria-label="Move">
             <button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="up" aria-label="Move up">↑</button><button type="button" data-move="down" aria-label="Move down">↓</button><button type="button" data-move="right" aria-label="Move right">→</button>
           </div>
@@ -49,36 +58,52 @@
       </div>
     </section>
     <section id="work" class="section">
-      <div class="work-section-head"><div><p class="label">Selected work</p><h2>What I’ve built</h2></div><a class="text-link" href="#mini-projects">Mini Projects</a></div>
+      <div class="work-section-head"><h2>Selected work</h2><a class="text-link" href="#mini-projects">Mini projects</a></div>
       <div class="projects">
         <article class="project featured" id="solvex">
-          <div class="project-art solve-art" aria-hidden="true"><div><b>SUBMISSION</b><code>analyze → plan → write</code><code>review → judge</code><code class="success">↳ retry with test feedback</code></div></div>
-          <div class="project-copy"><p class="label">Agent orchestration</p><h3>SolveX</h3><p>A coding assistant that routes a problem through five agents, runs generated code against sample tests when judging is configured, and feeds failures back into the next attempt.</p><button class="text-link" type="button" data-project="solvex">Read case study</button></div>
+          <div class="project-copy"><p class="label">Code generation and testing</p><h3>SolveX</h3><p>I built a coding assistant that can run generated solutions against sample tests. When a run fails, the next attempt can use the judge’s feedback.</p><button class="text-link" type="button" data-project="solvex">Read case study</button></div>
+          <figure class="project-art solve-art">
+            <figcaption>Code verification workflow</figcaption>
+            <ol><li>Analyze</li><li>Plan</li><li>Write</li><li>Review</li><li>Judge</li></ol>
+            <p><span aria-hidden="true">↳</span> Failed tests feed the next attempt</p>
+          </figure>
         </article>
         <article class="project featured" id="stylesearch">
-          <div class="project-art search-art" aria-hidden="true"><div><b>SEARCH EVALUATION</b><strong>0.64 <i>→</i> 0.80</strong><code>Precision@10 · offline evaluation</code></div></div>
-          <div class="project-copy"><p class="label">Search and evaluation</p><h3>StyleSearch AI</h3><p>A shopper can describe an outfit in their own words. The search engine combines keyword and semantic retrieval, keeps the budget fixed, and ranks relevant products.</p><button class="text-link" type="button" data-project="stylesearch">Read case study</button></div>
+          <div class="project-copy">
+            <p class="label">Search and ranking</p>
+            <h3>StyleSearch AI</h3>
+            <p>When someone searches for a black shirt under ₹2,000, the price cap stays fixed. Keyword and semantic search help rank the products that fit.</p>
+            <button class="text-link" type="button" data-project="stylesearch">Read case study</button>
+          </div>
+          <figure class="project-art query-art">
+            <figcaption>Example search</figcaption>
+            <p class="sample-query">Black shirt under ₹2,000</p>
+            <dl class="query-fields">
+              <div><dt>Search terms</dt><dd>Black shirt</dd></div>
+              <div><dt>Price limit</dt><dd>₹2,000</dd></div>
+            </dl>
+          </figure>
         </article>
         <article class="project compact" id="polishcv"><p class="label">Full-stack product</p><h3>PolishCV</h3><p>Upload a résumé, refine it with AI, edit it in a live preview, and export it to Word or PDF.</p><button class="text-link" type="button" data-project="polishcv">Read case study</button></article>
         <article class="project compact" id="foundersync"><p class="label">Founder project · paused</p><h3>FounderSync</h3><p>A pre-launch product concept for India’s founders and investors, with document verification built into membership and visibility.</p><button class="text-link" type="button" data-project="foundersync">Read project notes</button></article>
       </div>
     </section>
     <section id="mini-projects" class="section mini-projects" aria-labelledby="mini-projects-title">
-      <h2 id="mini-projects-title">Mini Projects</h2>
+      <h2 id="mini-projects-title">Mini projects</h2>
       <div class="projects" id="mini-project-list"></div>
       <p id="mini-project-empty">A space for smaller builds and experiments. Projects will appear here as I add them.</p>
     </section>
     <section id="about" class="section about">
-      <div><p class="label">About</p><h2>Hi, again.</h2><p>I’m Adarsh, a computer science student at Vellore Institute of Technology focused on AI and machine learning. I like writing the backend, building the interface, and seeing how it all holds up when someone uses it.</p><p>I’m drawn to startups and small teams where I can collaborate closely, take ownership, and lead when needed. I previously co-led our VITronix Club.</p></div>
+      <div><h2>About me</h2><p>I’m Adarsh, a computer science student at Vellore Institute of Technology focused on AI and machine learning. I like writing the backend, building the interface, and seeing how it all holds up when someone uses it.</p><p>I’m drawn to startups and small teams where I can collaborate closely, take ownership, and lead when needed. I previously co-led our VITronix Club.</p></div>
       <div class="experience"><h3>Experience</h3><article><span>Mar–May 2026</span><h4>AI Intern · Upstride</h4><p>Built a distributor spreadsheet pipeline that flagged invalid rows for review, and an agent with eight analytics tools.</p></article><article><span>Feb–Apr 2026</span><h4>AI/ML Intern · Infosys Springboard</h4><p>Worked on review analytics and collaborated on a FastAPI backend and retrieval assistant.</p></article><article><span>Mar–Apr 2026</span><h4>Backend &amp; Game Developer Intern · AuraMeter</h4><p>Built seven React Native games and implemented minimax with alpha-beta pruning.</p></article></div>
     </section>
     <section id="credentials" class="section credentials">
-      <p class="label">Credentials</p><h2>Learning and recognition</h2>
+      <h2>Certifications and recognition</h2>
       <ul><li><a data-certificate href="./certificate-aws-solutions-architect.png"><strong>AWS Certified Solutions Architect – Associate</strong></a><span>Amazon Web Services · Oct 2026</span></li><li><a data-certificate href="./certificate-aws-cloud-practitioner.png"><strong>AWS Certified Cloud Practitioner</strong></a><span>Amazon Web Services · Oct 2026</span></li><li><a href="https://coursera.org/verify/8895OYQYZKVW">Applied Machine Learning in Python</a><span>University of Michigan via Coursera · 2025</span></li><li><a href="https://coursera.org/verify/75O3FZQFWEOF">Machine Learning with Python</a><span>IBM via Coursera · 2024</span></li></ul>
       <h3 class="recognition">Hackathons</h3>
       <ul><li><a data-certificate data-title="Flipkart GRiD 8.0 · National Semi-Finalist" href="./certificate-flipkart-grid.png"><strong>National Semi-Finalist</strong></a><span>Flipkart GRiD 8.0 · 2026</span></li><li><a data-certificate data-title="Adobe India Hackathon · Round 1 Participant" href="./certificate-adobe-hackathon.png"><strong>Round 1 Participant</strong></a><span>Adobe India Hackathon</span></li></ul>
     </section>
-    <footer id="contact" class="section contact"><div><p class="label">Contact</p><h2>Let’s talk.</h2></div><div class="contact-links"><a class="fill" href="mailto:adarshjaiswal273001@gmail.com">Email Adarsh</a><a href="https://www.linkedin.com/in/adarsh-jaiswal-2b79432a9">LinkedIn</a><a href="https://github.com/Adarshcode-012">GitHub</a></div></footer>
+    <footer id="contact" class="section contact"><h2>Contact</h2><div class="contact-links"><a class="fill" href="mailto:adarshjaiswal273001@gmail.com">Email Adarsh</a><a href="https://www.linkedin.com/in/adarsh-jaiswal-2b79432a9">LinkedIn</a><a href="https://github.com/Adarshcode-012">GitHub</a></div></footer>
   </main>
   <dialog id="certificate-dialog" class="certificate-dialog" aria-labelledby="certificate-title">
     <form method="dialog" class="dialog-top">
