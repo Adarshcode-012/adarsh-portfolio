@@ -121,7 +121,7 @@ h3 { font-size: var(--text-title); letter-spacing: -.02em; }
 .project-art figcaption { font-weight: 600; }
 .solve-art ol { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .solve-art li { display: flex; align-items: center; gap: 8px; font-size: var(--text-small); font-weight: 500; }
-.solve-art li + li::before { content: "â†’"; color: var(--muted); }
+.solve-art li + li::before { content: "→"; color: var(--muted); }
 .solve-art p span { color: var(--accent); margin-inline-end: 4px; }
 .project-art .sample-query { font-family: var(--serif); font-size: var(--text-title); color: var(--ink); line-height: 1.2; }
 .query-fields { display: grid; gap: 4px; margin: 0; }
