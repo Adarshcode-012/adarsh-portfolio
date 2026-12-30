@@ -36,22 +36,22 @@
       <div class="studio" id="studio">
         <div class="studio-intro">
           <h2>The Build Studio</h2>
-          <p>Miso can show you around my projects. In the 3D world, she can also go fishing or take the roadster out for a spin.</p>
-          <button class="fill" id="play" data-open-world aria-haspopup="dialog" aria-controls="world" type="button" disabled>Explore the studio <span aria-hidden="true">↗</span></button>
+          <p>Play as Miso in the 3D world. Go fishing, take the roadster out for a spin, or stop by a project.</p>
+          <button class="fill" id="play" data-open-world aria-haspopup="dialog" aria-controls="world" type="button" disabled>Play the 3D studio <span aria-hidden="true">↗</span></button>
         </div>
         <div class="scene">
           <canvas id="room" width="820" height="560" aria-hidden="true"></canvas>
           <div id="markers">
-            <button type="button" data-station="solvex">SolveX</button>
-            <button type="button" data-station="stylesearch">StyleSearch</button>
-            <button type="button" data-station="foundersync">FounderSync</button>
-            <button type="button" data-station="miso" aria-label="Talk to Miso">Miso</button>
+            <button class="outline station" type="button" data-station="solvex" aria-haspopup="dialog" aria-controls="project-dialog">SolveX <span aria-hidden="true">↗</span></button>
+            <button class="outline station" type="button" data-station="stylesearch" aria-haspopup="dialog" aria-controls="project-dialog">StyleSearch <span aria-hidden="true">↗</span></button>
+            <button class="outline station" type="button" data-station="foundersync" aria-haspopup="dialog" aria-controls="project-dialog">FounderSync <span aria-hidden="true">↗</span></button>
+            <button class="fill station" type="button" data-station="miso" aria-haspopup="dialog" aria-controls="miso-dialog">Ask Miso <span aria-hidden="true">↗</span></button>
           </div>
         </div>
         <div class="studio-foot">
-          <p id="studio-status" aria-live="polite">Choose a station to explore</p>
+          <p id="studio-status" aria-live="polite">Select a station to open it here.</p>
           <button id="sound" class="quiet" type="button" aria-pressed="false">Sound off</button>
-          <div class="dpad" aria-label="Move">
+          <div class="dpad" role="group" aria-label="Move around the preview">
             <button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="up" aria-label="Move up">↑</button><button type="button" data-move="down" aria-label="Move down">↓</button><button type="button" data-move="right" aria-label="Move right">→</button>
           </div>
         </div>
@@ -84,18 +84,33 @@
             </dl>
           </figure>
         </article>
-        <article class="project compact" id="polishcv"><p class="label">Full-stack product</p><h3>PolishCV</h3><p>Upload a résumé, refine it with AI, edit it in a live preview, and export it to Word or PDF.</p><button class="text-link" type="button" data-project="polishcv">Read case study</button></article>
-        <article class="project compact" id="foundersync"><p class="label">Founder project · paused</p><h3>FounderSync</h3><p>A pre-launch product concept for India’s founders and investors, with document verification built into membership and visibility.</p><button class="text-link" type="button" data-project="foundersync">Read project notes</button></article>
+        <article class="project featured" id="polishcv">
+          <div class="project-copy"><p class="label">Full-stack product</p><h3>PolishCV</h3><p>Upload a résumé, refine it with AI, edit it in a live preview, and export it to Word or PDF.</p><button class="text-link" type="button" data-project="polishcv">Read case study</button></div>
+          <figure class="project-art">
+            <figcaption>Document formats</figcaption>
+            <dl class="query-fields">
+              <div><dt>Import</dt><dd>PDF or DOCX</dd></div>
+              <div><dt>Export</dt><dd>Word or PDF</dd></div>
+            </dl>
+          </figure>
+        </article>
+        <article class="project featured" id="foundersync">
+          <div class="project-copy"><p class="label">Founder project · paused</p><h3>FounderSync</h3><p>A pre-launch product concept for India’s founders and investors, with document verification built into membership and visibility.</p><button class="text-link" type="button" data-project="foundersync">Read project notes</button></div>
+          <figure class="project-art">
+            <figcaption>Pre-launch work</figcaption>
+            <p>Defined verification tiers, mapped investor types, and opened a waitlist.</p>
+          </figure>
+        </article>
       </div>
     </section>
     <section id="mini-projects" class="section mini-projects" aria-labelledby="mini-projects-title">
       <h2 id="mini-projects-title">Mini projects</h2>
-      <div class="projects" id="mini-project-list"></div>
+      <div id="mini-project-list"></div>
       <p id="mini-project-empty">A space for smaller builds and experiments. Projects will appear here as I add them.</p>
     </section>
     <section id="about" class="section about">
       <div><h2>About me</h2><p>I’m Adarsh, a computer science student at Vellore Institute of Technology focused on AI and machine learning. I like writing the backend, building the interface, and seeing how it all holds up when someone uses it.</p><p>I’m drawn to startups and small teams where I can collaborate closely, take ownership, and lead when needed. I previously co-led our VITronix Club.</p></div>
-      <div class="experience"><h3>Experience</h3><article><span>Mar–May 2026</span><h4>AI Intern · Upstride</h4><p>Built a distributor spreadsheet pipeline that flagged invalid rows for review, and an agent with eight analytics tools.</p></article><article><span>Feb–Apr 2026</span><h4>AI/ML Intern · Infosys Springboard</h4><p>Worked on review analytics and collaborated on a FastAPI backend and retrieval assistant.</p></article><article><span>Mar–Apr 2026</span><h4>Backend &amp; Game Developer Intern · AuraMeter</h4><p>Built seven React Native games and implemented minimax with alpha-beta pruning.</p></article></div>
+      <div class="experience"><h2>Experience</h2><article><span>Mar–May 2026</span><h3>AI Intern · Upstride</h3><p>Built a distributor spreadsheet pipeline that flagged invalid rows for review, and an agent with eight analytics tools.</p></article><article><span>Feb–Apr 2026</span><h3>AI/ML Intern · Infosys Springboard</h3><p>Worked on review analytics and collaborated on a FastAPI backend and retrieval assistant.</p></article><article><span>Mar–Apr 2026</span><h3>Backend &amp; Game Developer Intern · AuraMeter</h3><p>Built seven React Native games and implemented minimax with alpha-beta pruning.</p></article></div>
     </section>
     <section id="credentials" class="section credentials">
       <h2>Certifications and recognition</h2>

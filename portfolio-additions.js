@@ -13,7 +13,7 @@ async function loadMiniProjects() {
     for (const item of projects) {
       if (!item || typeof item.title !== "string" || !item.title.trim()) continue;
       const card = document.createElement("article");
-      card.className = "project compact mini-project";
+      card.className = "project mini-project";
       const heading = document.createElement("h3");
       heading.textContent = item.title;
       card.append(heading);

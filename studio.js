@@ -348,7 +348,7 @@ byId("chat-form").addEventListener("submit", (event) => {
 });
 
 const stations = {
-  solvex: {x:1.4, y:1.3, label:"SolveX", marker:[339, 272]},
+  solvex: {x:1.4, y:1.3, label:"SolveX", marker:[339, 250]},
   stylesearch: {x:4.7, y:1.15, label:"StyleSearch AI", marker:[503, 332]},
   foundersync: {x:7.65, y:2.1, label:"FounderSync", marker:[641, 407]},
   miso: {x:2, y:5.25, label:"Miso", marker:[241, 390]},
@@ -556,7 +556,7 @@ function walk(direction) {
   if (next !== focusedStation) {
     focusedStation = next;
     document.querySelectorAll("[data-station]").forEach((button) => button.classList.toggle("active",button.dataset.station === next));
-    statusText.textContent = nearest ? nearest[1].label + " · Enter to open" : "Find all four stations.";
+    statusText.textContent = nearest ? `Near ${nearest[1].label}` : "Walk to a station or select it directly.";
   }
   render();
 }
@@ -577,13 +577,14 @@ document.querySelectorAll("[data-station]").forEach((button) => {
 });
 document.querySelectorAll("[data-move]").forEach((button) => button.addEventListener("click", () => walk(button.dataset.move)));
 studio.tabIndex = 0;
-studio.setAttribute("aria-label","Playable studio. Use arrow keys or WASD to move. Enter opens the nearest station.");
+studio.setAttribute("aria-label","Studio preview. Use arrow keys or WASD to move. Enter opens the nearest station.");
 studio.addEventListener("keydown", (event) => {
+  if (event.target !== studio) return;
   const direction = {ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right",ArrowUp:"up",w:"up",ArrowDown:"down",s:"down"}[event.key];
   if (direction) {
     event.preventDefault();
     walk(direction);
-  } else if (event.key === "Enter" && event.target === studio && focusedStation) {
+  } else if (event.key === "Enter" && focusedStation) {
     event.preventDefault();
     interact(focusedStation);
   }
