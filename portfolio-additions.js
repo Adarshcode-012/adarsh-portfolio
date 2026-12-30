@@ -13,14 +13,14 @@ async function loadMiniProjects() {
     for (const item of projects) {
       if (!item || typeof item.title !== "string" || !item.title.trim()) continue;
       const card = document.createElement("article");
-      card.className = "project compact mini-project";
+      card.className = "project mini-project";
       const heading = document.createElement("h3");
       heading.textContent = item.title;
       card.append(heading);
       if (Array.isArray(item.tags) && item.tags.some(tag => typeof tag === "string" && tag.trim())) {
         const tech = document.createElement("p");
         tech.className = "tech";
-        tech.textContent = item.tags.filter(tag => typeof tag === "string" && tag.trim()).join(" · ");
+        tech.textContent = item.tags.filter(tag => typeof tag === "string" && tag.trim()).join(" Â· ");
         card.append(tech);
       }
       if (typeof item.description === "string" && item.description.trim()) {
