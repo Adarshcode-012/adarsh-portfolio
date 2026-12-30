@@ -20,7 +20,7 @@ async function loadMiniProjects() {
       if (Array.isArray(item.tags) && item.tags.some(tag => typeof tag === "string" && tag.trim())) {
         const tech = document.createElement("p");
         tech.className = "tech";
-        tech.textContent = item.tags.filter(tag => typeof tag === "string" && tag.trim()).join(" Â· ");
+        tech.textContent = item.tags.filter(tag => typeof tag === "string" && tag.trim()).join(" · ");
         card.append(tech);
       }
       if (typeof item.description === "string" && item.description.trim()) {
